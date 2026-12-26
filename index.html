@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f8f7f4" />
+    <title>M km a day</title>
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="./">M km a day</a>
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Open menu"
+        aria-expanded="false"
+        aria-controls="global-menu"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
+      <nav id="global-menu" class="global-menu" aria-label="App settings" hidden>
+        <div
+          id="year-controls"
+          class="year-controls"
+          aria-label="Year navigation"
+          hidden
+        ></div>
+        <label class="theme-control" for="theme-select">
+          Theme
+          <span class="theme-select-wrap">
+            <select id="theme-select" name="theme">
+              <option value="system">System</option>
+              <option value="light">Light</option>
+              <option value="dark">Dark</option>
+            </select>
+          </span>
+        </label>
+      </nav>
+    </header>
+    <main id="app" class="app-shell" aria-live="polite">
+      <p class="loading-message">Your challenge calendar is loading.</p>
+    </main>
+    <script type="module" src="./src/app.mjs"></script>
+  </body>
+</html>

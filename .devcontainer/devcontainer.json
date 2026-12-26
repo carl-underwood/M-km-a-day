@@ -1,15 +1,15 @@
 // For format details, see https://aka.ms/devcontainer.json. For config options, see the
 // README at: https://github.com/devcontainers/templates/tree/main/src/javascript-node
 {
-	"name": "Node.js",
+	"name": "M km a day - Playwright",
 	// Or use a Dockerfile or Docker Compose file. More info: https://containers.dev/guide/dockerfile
-	"image": "mcr.microsoft.com/devcontainers/javascript-node:5-26-trixie",
+	"image": "mcr.microsoft.com/playwright:v1.66.1-noble",
 
 	// Features to add to the dev container. More info: https://containers.dev/features.
 	// "features": {},
 
-	// Use 'forwardPorts' to make a list of ports inside the container available locally.
-	// "forwardPorts": [],
+	// Forward the local static server for browser access outside the container.
+	"forwardPorts": [4173],
 
 	// Use 'postCreateCommand' to run commands after the container is created.
 	"postCreateCommand": ". ./.devcontainer/post-create.sh"

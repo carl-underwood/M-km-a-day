@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
+  <rect width="512" height="512" fill="#302e2a"/>
+  <line x1="89.725087" y1="422.608478" x2="436.384357" y2="422.608478" stroke="#494640" stroke-width="28" stroke-linecap="round" transform="matrix(1 0 0 1 2 -3)"/>
+  <line x1="89.725087" y1="422.608478" x2="436.384357" y2="422.608478" stroke="#b7b2a9" stroke-width="28" stroke-linecap="round" transform="matrix(6.123233995737e-17 -1 1 6.123233995737e-17 -330.8833945353 509.3335408132)"/>
+  <g fill="none" stroke="#9f2424" stroke-linecap="round" stroke-linejoin="round" stroke-width="28">
+    <path d="M320 92h100" stroke-linecap="round" stroke="#ff7777"/>
+    <path d="M420 92v100" stroke-linecap="round" stroke="#ff7777"/>
+    <path d="M92 420 420 92" stroke-linecap="round" stroke="#ff7777"/>
+  </g>
+</svg>

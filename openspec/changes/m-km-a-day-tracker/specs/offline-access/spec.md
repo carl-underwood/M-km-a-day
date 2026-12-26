@@ -15,12 +15,13 @@ The system MUST allow a user who has loaded the tracker while online to reopen a
 - **THEN** the tracker loads and its tracking features remain available
 
 ### Requirement: The tracker is installable as a progressive web app
-When served from a secure context in a browser and on a platform that supports progressive web app installation, the system MUST allow the user to install the tracker as an app.
+When served from a secure context in a browser and on a platform that supports progressive web app installation, the system MUST allow the user to install the tracker as an app. Its manifest MUST use the current app icon in SVG and required raster sizes.
 
 #### Scenario: Install the tracker
 - **GIVEN** the tracker is open in a browser and platform that support PWA installation
 - **WHEN** the user opens the browser's installation control
 - **THEN** the browser offers to install the tracker as an app named "M km a day"
+- **AND** the app is represented by the current app icon
 
 #### Scenario: Launch the installed tracker
 - **GIVEN** the user has installed the tracker

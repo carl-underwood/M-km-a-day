@@ -20,7 +20,11 @@ When the user's selected theme is System, the system MUST use the device's prefe
 - **THEN** the tracker updates to the newly preferred theme
 
 ### Requirement: Users can override and restore the device theme
-The system MUST let users select System, Light, or Dark and MUST persist the selected theme in browser-local storage.
+The system MUST let users select System, Light, or Dark from the global burger menu at every view level and MUST persist the selected theme in browser-local storage.
+
+#### Scenario: Open theme controls from the menu
+- **WHEN** a user opens the burger menu at any view level
+- **THEN** the System, Light, and Dark choices are available
 
 #### Scenario: Persist a light theme override
 - **GIVEN** the device prefers dark mode
