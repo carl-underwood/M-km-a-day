@@ -26,7 +26,7 @@ The Playwright browser dependencies are included in the repository's devcontaine
 
 The tracker opens to the current local month. Tap today or a past date to complete it; tap it again to undo. Future dates are disabled. A red SVG X draws when a date is newly completed. Completed dates count the distance associated with their calendar month. Monthly and annual progress graphs show cumulative distance, a dashed target, and a kilometer-labeled Y axis.
 
-Use **Back to [year]** to open the year overview. Every part of a month tile opens that month. Today is outlined in its month view, and the current month is outlined in the current-year overview. The header and browser title show the month's daily target (for example, **12 km a day**) in month view and **M km a day** in year view.
+Use **[year] Overview** to open the year overview. Every part of a month tile opens that month. Today is outlined in its month view, and the current month is outlined in the current-year overview. The header and browser title show the month's daily target (for example, **12 km a day**) in month view and **M km a day** in year view.
 
 The burger menu contains the System/Light/Dark theme selector and, in the year view, the previous/next year controls. Year/month navigation uses a full-screen zoom transition when supported; the app skips it for reduced-motion preferences and browsers without the View Transitions API.
 
@@ -36,7 +36,7 @@ The `Deploy static app to GitHub Pages` workflow publishes the app to the `main`
 
 This repository's project site URL is <https://carl-underwood.github.io/M-km-a-day/>. The app uses relative asset, manifest, and service-worker URLs so the same files work from the repository's project path.
 
-After deployment, verify that the HTTPS URL loads, the browser can read `manifest.webmanifest`, and the service worker is active. The browser's installation control is available only on supported browsers and platforms.
+After deployment, verify that the HTTPS URL loads, the browser can read `manifest.webmanifest`, and the service worker is active. The browser's installation control is available only on supported browsers and platforms. On iPhone and iPad, use Safari's **Share > Add to Home Screen**; its icon comes from the 180x180 Apple touch icon linked in the page head.
 
 ## Offline use and installation
 

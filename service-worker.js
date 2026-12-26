@@ -1,4 +1,4 @@
-const CACHE_NAME = "m-km-a-day-shell-v13";
+const CACHE_NAME = "m-km-a-day-shell-v15";
 const APP_SCOPE = new URL("./", self.location.href);
 const APP_SHELL = [
   "./",
@@ -6,6 +6,7 @@ const APP_SHELL = [
   "./styles.css",
   "./manifest.webmanifest",
   "./icon.svg",
+  "./apple-touch-icon.png",
   "./icon-192.png",
   "./icon-512.png",
   "./src/app.mjs",

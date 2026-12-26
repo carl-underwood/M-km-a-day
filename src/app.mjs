@@ -571,7 +571,7 @@ function renderMonthView({ animateDateKey = null } = {}) {
       : monthProgressSeries.length;
   const content = createElement("section", "month-view");
   const backButton = createButton(
-    `Back to ${year}`,
+    `${year} Overview`,
     "control-button",
     () => {
       transitionToView({ level: "year", year });

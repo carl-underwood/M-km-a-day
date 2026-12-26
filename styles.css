@@ -393,6 +393,7 @@ button:disabled {
 }
 
 .mini-weekdays {
+  margin-top: 0.25rem;
   margin-bottom: 0.15rem;
   color: var(--text-muted);
   font-size: 0.65rem;

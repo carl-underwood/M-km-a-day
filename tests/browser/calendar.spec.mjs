@@ -20,7 +20,7 @@ test("starts in the current month and opens a month from anywhere on its year ti
   await expect(page.locator(".brand")).toHaveText(`${current.month} km a day`);
   await expect(page).toHaveTitle(`${current.month} km a day`);
 
-  await page.getByRole("button", { name: `Back to ${current.year}` }).click();
+  await page.getByRole("button", { name: `${current.year} Overview` }).click();
   await expect(page.locator(".brand")).toHaveText("M km a day");
   await expect(page).toHaveTitle("M km a day");
 
@@ -50,7 +50,7 @@ test("highlights only today's date and the current month in the current year", a
   await expect(todayCell).toHaveAccessibleName(/today/i);
   await expect(todayCell).toHaveCSS("outline-style", "solid");
 
-  await page.getByRole("button", { name: `Back to ${current.year}` }).click();
+  await page.getByRole("button", { name: `${current.year} Overview` }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   const currentMonthTile = page.getByRole("button", {
     name: new RegExp(`Open ${current.monthName} ${current.year}, current month`),
@@ -72,7 +72,7 @@ test("year month labels align at the top when calendar week counts differ", asyn
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
 
   const rowWithDifferentWeekCounts = await page
@@ -109,7 +109,7 @@ test("compact weekday abbreviations expose full names accessibly", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
 
   const weekdays = await page
     .locator(".month-card")
@@ -155,7 +155,7 @@ test("month date cells toggle completion and persist changes", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
 
   const year = (await page.locator(".view-title").textContent()).trim();
@@ -171,7 +171,7 @@ test("month date cells toggle completion and persist changes", async ({
   await expect(firstDate.locator(".completion-x")).toBeVisible();
 
   await page.reload();
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   await page.getByRole("button", { name: `Open January ${year}` }).click();
   const savedDate = page.locator(".date-cell").first();
@@ -183,7 +183,7 @@ test("month date cells toggle completion and persist changes", async ({
 
 test("future date cells cannot be completed", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   const year = Number((await page.locator(".view-title").textContent()).trim());
 
@@ -225,7 +225,7 @@ test("theme and year controls are available inside the accessible menu", async (
   await expect(page.getByRole("button", { name: "Previous year" })).toBeVisible();
   await page.keyboard.press("Escape");
 
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   await menuButton.click();
   await expect(page.getByRole("button", { name: "Previous year" })).toBeVisible();
@@ -240,7 +240,7 @@ test("monthly and annual graphs display kilometer Y-axis ticks", async ({
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   const yearTicks = page.locator(
     '.progress-graph[data-period="year"] .graph-y-tick-label',
@@ -275,7 +275,7 @@ test("view transitions zoom in to months, out to years, and respect motion suppo
     };
   });
 
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   const year = (await page.locator(".view-title").textContent()).trim();
   await expect
@@ -315,7 +315,7 @@ test("view transitions zoom in to months, out to years, and respect motion suppo
   expect(await page.evaluate(() => window.viewTransitionCalls)).toBe(2);
 
   await page.emulateMedia({ reducedMotion: "reduce" });
-  await page.getByRole("button", { name: `Back to ${year}` }).click();
+  await page.getByRole("button", { name: `${year} Overview` }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   expect(await page.evaluate(() => window.viewTransitionCalls)).toBe(2);
 
@@ -341,7 +341,7 @@ test("current-period progress lines end at today and stay visible on day one", a
   const monthLastX = Number(monthPath.match(/L([\d.]+) [\d.]+$/)[1]);
   expect(monthLastX).toBeCloseTo(76 + (14 / 30) * 628, 2);
 
-  await page.getByRole("button", { name: "Back to 2026" }).click();
+  await page.getByRole("button", { name: "2026 Overview" }).click();
   const yearLine = page.locator(
     '.progress-graph[data-period="year"] .graph-completed',
   );
@@ -356,7 +356,7 @@ test("current-period progress lines end at today and stay visible on day one", a
     /^M[\d.]+ [\d.]+\s+L[\d.]+ [\d.]+$/,
   );
 
-  await page.getByRole("button", { name: "Back to 2026" }).click();
+  await page.getByRole("button", { name: "2026 Overview" }).click();
   await expect(yearLine).toHaveAttribute(
     "d",
     /^M[\d.]+ [\d.]+\s+L[\d.]+ [\d.]+$/,
@@ -367,7 +367,7 @@ test("new completion marks draw once while saved and reduced-motion marks are st
   page,
 }) => {
   await page.goto("/");
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   const currentYear = Number((await page.locator(".view-title").textContent()).trim());
   await page.getByRole("button", { name: "Open menu" }).click();
@@ -385,12 +385,21 @@ test("new completion marks draw once while saved and reduced-motion marks are st
     "animation-name",
     "draw-completion-stroke",
   );
-  await expect(newMark.locator("path").first()).toHaveAttribute(
-    "stroke-dashoffset",
-    "1",
-  );
+  const firstStroke = newMark.locator("path").first();
+  await expect(firstStroke).toHaveCSS("stroke-dasharray", "1px");
+  const dashOffsets = await firstStroke.evaluate((path) => {
+    const animation = path
+      .getAnimations()
+      .find((item) => item.animationName === "draw-completion-stroke");
+    return (
+      animation?.effect
+        .getKeyframes()
+        .map((keyframe) => Number.parseFloat(keyframe.strokeDashoffset)) ?? []
+    );
+  });
+  expect(dashOffsets).toEqual([1, 1, 0]);
 
-  await page.getByRole("button", { name: `Back to ${currentYear - 1}` }).click();
+  await page.getByRole("button", { name: `${currentYear - 1} Overview` }).click();
   const savedMiniMark = page
     .locator('.month-card[aria-label^="Open January"] .mini-day.is-complete .completion-x')
     .first();
@@ -398,7 +407,7 @@ test("new completion marks draw once while saved and reduced-motion marks are st
   await expect(savedMiniMark).not.toHaveClass(/is-drawing/);
 
   await page.reload();
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("button", { name: "Previous year" }).click();
@@ -416,7 +425,7 @@ test("new completion mark is static when reduced motion is enabled", async ({
 }) => {
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   const currentYear = Number((await page.locator(".view-title").textContent()).trim());
   await page.getByRole("button", { name: "Open menu" }).click();
@@ -444,6 +453,19 @@ test("the app shell and a saved check-in work offline after first load", async (
   expect(manifest.scope).toBe("./");
   expect(manifest.start_url).toBe("./");
   expect(manifest.icons.some((icon) => icon.src === "./icon.svg")).toBe(true);
+  const appleTouchIcon = page.locator('link[rel="apple-touch-icon"]');
+  await expect(appleTouchIcon).toHaveAttribute(
+    "href",
+    "./apple-touch-icon.png",
+  );
+  await expect(appleTouchIcon).toHaveAttribute("sizes", "180x180");
+  const appleTouchIconSize = await page.evaluate(async () => {
+    const icon = new Image();
+    icon.src = document.querySelector('link[rel="apple-touch-icon"]').href;
+    await icon.decode();
+    return `${icon.width}x${icon.height}`;
+  });
+  expect(appleTouchIconSize).toBe("180x180");
   const rasterIconSizes = await page.evaluate(async (icons) => {
     const manifestUrl = document.querySelector('link[rel="manifest"]').href;
     const sizes = await Promise.all(
@@ -465,22 +487,26 @@ test("the app shell and a saved check-in work offline after first load", async (
   );
   await page.reload();
 
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await expect(page.locator(".year-view")).toBeVisible();
   const currentYear = Number((await page.locator(".view-title").textContent()).trim());
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("button", { name: "Previous year" }).click();
   await page.getByRole("button", { name: `Open January ${currentYear - 1}` }).click();
   await page.locator(".date-cell").first().click();
-  await page.getByRole("button", { name: `Back to ${currentYear - 1}` }).click();
+  await page.getByRole("button", { name: `${currentYear - 1} Overview` }).click();
 
   await context.setOffline(true);
   await page.reload();
   await expect(page.locator(".month-view")).toBeVisible();
-  await page.getByRole("button", { name: /Back to \d{4}/ }).click();
+  await page.getByRole("button", { name: /\d{4} Overview/ }).click();
   await page.getByRole("button", { name: "Open menu" }).click();
   await page.getByRole("button", { name: "Previous year" }).click();
   await page.getByRole("button", { name: `Open January ${currentYear - 1}` }).click();
   await expect(page.locator(".date-cell").first()).toHaveClass(/is-complete/);
-
+  const cachedAppleTouchIcon = await page.evaluate(async () => {
+    const icon = await fetch("./apple-touch-icon.png");
+    return icon.ok;
+  });
+  expect(cachedAppleTouchIcon).toBe(true);
 });
